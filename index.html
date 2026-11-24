@@ -23,6 +23,7 @@
 </script>
 <script>document.documentElement.classList.add("js")</script>
 
+<link rel="preload" as="image" href="/foto-alejandro.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -130,6 +131,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .hint .lucide{font-size:16px;color:var(--orange2);animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(min-width:1024px) and (pointer:fine){.hint{display:flex}}
+@media(min-width:1024px) and (max-height:860px){
+  .hero{padding:104px 0 60px}
+  .hero h1{font-size:min(8vw,6.5rem,11.5vh);margin-top:20px}
+  .lead{margin-top:18px}
+  .term,.badges{margin-top:14px}
+  .cta{margin-top:24px}
+}
+@media(max-width:600px){
+  .hero{padding:112px 0 72px;align-items:flex-start}
+  .lead{margin-top:20px}
+  .cta{gap:10px;margin-top:28px}
+  .cta>.btn{flex:1 1 100%;padding:14px 20px}
+  .socials{width:100%;justify-content:center;gap:10px}
+  .term{font-size:13px}
+}
+
+/* ───── foto ───── */
+.me{position:relative;border-radius:50%;isolation:isolate}
+.me img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--bg3)}
+.me::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(from var(--ma,0deg),var(--orange2),rgba(var(--orange-rgb),0) 28%,var(--blue2) 50%,rgba(var(--blue-rgb),0) 78%,var(--orange2));animation:meSpin 6s linear infinite}
+.me::after{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -30px 50px -20px rgba(8,9,10,.55);pointer-events:none}
+@property --ma{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes meSpin{to{--ma:360deg}}
+.me .on{position:absolute;right:7%;bottom:7%;width:16%;height:16%;min-width:14px;min-height:14px;max-width:26px;max-height:26px;border-radius:50%;background:var(--orange2);border:3px solid var(--bg);box-shadow:0 0 14px var(--orange2);z-index:2}
+.me-avatar{width:104px;height:104px;margin:0 0 22px;box-shadow:0 18px 40px -14px rgba(0,0,0,.9),0 0 46px -10px rgba(var(--blue-rgb),.55)}
+@media(min-width:600px){.me-avatar{width:128px;height:128px}}
+.me-node{display:none;position:absolute;left:0;top:0;z-index:1;width:var(--ms,260px);height:var(--ms,260px);transform:translate(calc(var(--mx2,78vw) - 50%),calc(var(--my2,45svh) - 50%));pointer-events:none;box-shadow:0 0 0 10px rgba(var(--blue-rgb),.07),0 0 80px -6px rgba(var(--blue-rgb),.75),0 30px 70px -20px #000;will-change:transform}
+.hero.node-mode .me-node{display:block;animation:meIn 1s var(--ease) both}
+.hero.node-mode .me-avatar{display:none}
+.hero.node-mode .lead{max-width:27em}
+@keyframes meIn{from{opacity:0;filter:blur(8px)}}
+.me-tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;border-radius:999px;border:1px solid rgba(var(--blue-rgb),.4);background:rgba(13,15,19,.92);font-family:var(--f-mono);font-size:12px;color:var(--blue3);z-index:3}
 
 /* ───── secciones ───── */
 .block{padding:110px 0;position:relative}
@@ -195,6 +228,7 @@ html.js .reveal:not(.in){pointer-events:none}
 .sphere-card{min-height:440px;display:flex;flex-direction:column;overflow:visible}
 .sphere{position:relative;flex:1;min-height:380px;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .sphere:active{cursor:grabbing}
+@media(max-width:600px){.sphere .tagx{font-size:12.5px;padding:5px 10px}.sphere-card{min-height:400px}.sphere{min-height:340px}}
 .sphere .tagx{position:absolute;left:50%;top:50%;padding:6px 12px;border-radius:999px;border:1px solid rgba(var(--tone),.42);background:rgba(12,14,18,.88);color:#e8edf5;font-size:13.5px;white-space:nowrap;will-change:transform,opacity;pointer-events:none}
 .sphere .core{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
 .ring{position:absolute;left:0;top:0;border-radius:50%;border:1px solid rgba(var(--tone),.28);transform-style:preserve-3d}
@@ -227,6 +261,13 @@ html.js .reveal:not(.in){pointer-events:none}
 .tl-fill{position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--p,0));background:linear-gradient(180deg,var(--blue),var(--orange) 55%,var(--blue));box-shadow:0 0 16px rgba(var(--orange-rgb),.7)}
 .tl-item{position:relative;padding-left:66px;margin:0 0 18px}
 .tl-item:last-child{margin-bottom:0}
+@media(max-width:600px){
+  .tl-line{left:17px}
+  .tl-item{padding-left:48px}
+  .tl-node{width:36px;height:36px;font-size:16px;top:22px;box-shadow:0 0 0 5px var(--bg),0 0 14px rgba(var(--tone),.4)}
+  .tl-btn{padding:18px 18px}
+  .tl-body{margin:0 18px}
+}
 .tl-node{position:absolute;left:0;top:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:var(--bg2);border:1px solid rgba(var(--tone),.5);color:rgb(var(--tone));box-shadow:0 0 0 6px var(--bg),0 0 18px rgba(var(--tone),.4);transition:box-shadow .4s,transform .4s var(--ease)}
 .tl-item.open .tl-node{box-shadow:0 0 0 6px var(--bg),0 0 34px rgba(var(--tone),.85);transform:scale(1.08)}
 .tl-btn{display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;text-align:left;border-radius:20px}
@@ -346,6 +387,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(env(safe-area-inset-
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer span{display:inline-flex;align-items:center;gap:8px}
 
+@media(max-width:600px){
+  .block{padding:84px 0}
+  .head{margin-bottom:34px}
+  .pad{padding:22px}
+  .contact{padding:96px 0 140px}
+  footer .wrap{flex-direction:column}
+  .tabs{display:flex;width:100%}
+  .tab{flex:1;justify-content:center;padding:10px 8px;font-size:13.5px}
+  .contact .btn{white-space:normal;text-align:center}
+}
+@media(min-width:1440px){.wrap{max-width:1240px}}
+.contact-grid>*,.skills-grid>*,.form-grid>*{min-width:0}
+.rows{grid-template-columns:minmax(0,1fr)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(15,17,21,.95);color:#fff;font-size:14.5px;box-shadow:0 20px 50px -20px #000;transition:opacity .3s,transform .4s var(--ease);max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -451,8 +505,17 @@ footer span{display:inline-flex;align-items:center;gap:8px}
     <div class="hero-grid-lit" aria-hidden="true"></div>
     <canvas id="hero3d" aria-hidden="true"></canvas>
     <div class="hero-shade" aria-hidden="true"></div>
+    <figure class="me me-node" id="meNode" style="margin:0">
+      <picture><source srcset="/foto-alejandro.webp" type="image/webp"><img src="/foto-alejandro.jpg" alt="Foto de Alejandro Villafuerte Díaz Leal" width="560" height="560" fetchpriority="high"></picture>
+      <span class="on" aria-hidden="true"></span>
+      <figcaption class="me-tag">&lt;Alejandro /&gt;</figcaption>
+    </figure>
     <div class="wrap" style="width:100%">
       <div class="hero-content" id="heroContent">
+        <div class="me me-avatar">
+          <picture><source srcset="/foto-alejandro.webp" type="image/webp"><img src="/foto-alejandro.jpg" alt="Foto de Alejandro Villafuerte Díaz Leal" width="560" height="560"></picture>
+          <span class="on" aria-hidden="true"></span>
+        </div>
         <p class="pill"><span class="dot"></span><span id="availability"></span></p>
         <h1 class="z1">Alejandro<br>Villafuerte Díaz Leal</h1>
         <p class="lead z2">Ingeniero en Sistemas Computacionales. Desarrollador Full-Stack y especialista en telecomunicaciones y redes.</p>
@@ -1158,9 +1221,28 @@ function buildCv(jsPDF, D) {
       const w = hero.clientWidth, h = hero.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
       const a = w / h;
-      if (a < .8) { root.scale.setScalar(.6); root.position.set(-1.7, -2.5, 0); }
+      if (w >= 1024 && a >= 1.15) {
+        const sc = Math.min(1, a / 1.5), half = Math.tan(THREE.MathUtils.degToRad(21)) * 10 * a;
+        root.scale.setScalar(sc); root.position.set(half * .955 - GR * sc * 1.12 - G.x * sc, 0, 0);
+      }
+      else if (a < .8) { root.scale.setScalar(.6); root.position.set(-1.7, -2.5, 0); }
       else if (a < 1.3) { root.scale.setScalar(.8); root.position.set(-.6, -1.3, 0); }
       else { root.scale.setScalar(1); root.position.set(.5, 0, 0); }
+      nodeMode = w >= 1024 && a >= 1.15;
+      hero.classList.toggle("node-mode", nodeMode);
+      viewW = w; viewH = h;
+    }
+    const meNode = $("#meNode"), wp = new THREE.Vector3();
+    let nodeMode = false, viewW = 1, viewH = 1;
+    function trackPhoto() {
+      if (!nodeMode) return;
+      globe.getWorldPosition(wp);
+      const dist = camera.position.distanceTo(wp);
+      const rPx = (GR * root.scale.x) / (dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * (viewH / 2);
+      wp.project(camera);
+      meNode.style.setProperty("--mx2", ((wp.x + 1) / 2 * viewW).toFixed(1) + "px");
+      meNode.style.setProperty("--my2", ((1 - wp.y) / 2 * viewH).toFixed(1) + "px");
+      meNode.style.setProperty("--ms", Math.max(170, Math.min(330, rPx * 1.62)).toFixed(1) + "px");
     }
     let scrollP = 0;
     scrollHooks.push(() => { scrollP = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))); if (REDUCE) draw(3); });
@@ -1180,6 +1262,7 @@ function buildCv(jsPDF, D) {
       camera.position.set(0, .2 - scrollP * 1.4, 10 + scrollP * 4);
       camera.lookAt(0, -scrollP * .9, 0);
       renderer.render(scene, camera);
+      trackPhoto();
     }
     layout();
     new ResizeObserver(() => { layout(); if (REDUCE) draw(3); }).observe(hero);
@@ -1248,7 +1331,7 @@ function buildCv(jsPDF, D) {
     }
     resize() {
       const w = this.el.clientWidth, h = this.el.clientHeight;
-      this.R = Math.max(95, Math.min(w, h) / 2 - 46);
+      this.R = Math.max(85, Math.min(w, h) / 2 - (w < 420 ? 64 : 46));
       this.core.innerHTML = [0, 60, 120].map((rot, i) => `<span class="ring" style="width:${this.R * 1.6}px;height:${this.R * 1.6}px;margin:${-this.R * .8}px 0 0 ${-this.R * .8}px;transform:rotateY(${rot}deg) rotateX(${i === 0 ? 72 : 0}deg)"></span>`).join("");
       this.render();
     }

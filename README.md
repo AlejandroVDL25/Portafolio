@@ -19,6 +19,13 @@ El diseño, la escena 3D, la esfera de etiquetas, la terminal, la línea de tiem
 - **OTDR eliminado**: no aparece en el CV; la medición se describe con medidor de potencia óptica.
 - **Error corregido del original**: las tarjetas aún no visibles tenían una proyección 3D que cubría la página y bloqueaba los botones "Descargar CV" y "Escribir por WhatsApp" del inicio al cargar. Ahora no captan clics hasta aparecer.
 
+## Foto y ajustes responsivos (nov 2026)
+
+- **Foto de perfil** (`foto-alejandro.webp` con respaldo `foto-alejandro.jpg`): en computadora aparece dentro del nodo de red de la escena 3D y lo sigue al mover el cursor; en celular y tablet, como avatar sobre el nombre. Si el 3D no carga, se muestra el avatar.
+- **Imagen para compartir** (`og.png`) actualizada con la foto.
+- **Laptops con pantalla baja** (1280×720, 1366×768): el inicio completo cabe sin desplazarse.
+- **Celular**: botones del inicio a lo ancho, línea de tiempo más compacta, pestañas de habilidades sin recorte, esfera de etiquetas dentro del recuadro y datos de contacto que ya no se salen de la pantalla.
+
 ## Cómo actualizar el contenido
 
 Todo el contenido vive en el objeto `DATA`, al inicio del `<script>` principal (entre `/*DATA-START*/` y `/*DATA-END*/`). El CV en PDF se genera a partir de esos mismos datos, así que se actualiza solo.
