@@ -791,22 +791,23 @@ const DATA = {
       tags: ["JavaScript ES6+","Tailwind CSS","Netlify","WhatsApp API"] }
   ],
   projects: [
-    { id: "pagoia", title: "PagoIA", subtitle: "Plataforma de cobros y asistente de IA", categories: ["Full-Stack"], tone: "b", visual: "payments",
-      description: "Ecosistema para gestionar pagos recurrentes con dashboard analítico y un chatbot de IA integrado.",
+    { id: "pagoia", title: "PagoIA", subtitle: "Pago de servicios del hogar con IA", categories: ["Full-Stack"], tone: "b", visual: "payments",
+      description: "App mexicana para juntar recibos de luz, agua, gas e internet, capturarlos con una foto, anticipar vencimientos y pagarlos con Stripe, con un asistente de IA integrado.",
       stack: ["Next.js","React","TypeScript","Supabase","Stripe","Web Push API"],
-      highlights: ["Cobros recurrentes con dashboard analítico","Seguridad a nivel de fila en cada consulta","Asistente de IA en lenguaje natural"],
+      highlights: ["Captura de recibos con una foto","Pago con Stripe y comprobante PDF","Asistente de IA en lenguaje natural"],
       architecture: [
         { icon: "layers", label: "Interfaz", detail: "Next.js 16.2 (App Router, Turbopack), React 19, Tailwind CSS y Radix UI." },
         { icon: "lock", label: "Autenticación", detail: "Supabase Auth con sesiones JWT." },
         { icon: "database", label: "Datos", detail: "PostgreSQL con políticas Row Level Security por usuario." },
         { icon: "credit-card", label: "Pagos", detail: "Stripe Checkout (PCI-DSS Level 1) y webhooks verificados con HMAC-SHA256." },
         { icon: "bell", label: "Notificaciones", detail: "Web Push API con llaves VAPID para avisos en tiempo real." },
-        { icon: "bot", label: "Asistente IA", detail: "Responde consultas de cobros en lenguaje natural." }
+        { icon: "bot", label: "Asistente IA", detail: "Responde consultas de pagos en lenguaje natural." }
       ],
+      link: { href: "https://pagoia.vercel.app/", label: "Ver sitio en vivo" },
       caseStudy: {
-        goal: "Crear una plataforma para que los negocios gestionen cobros recurrentes, con pagos en línea, avisos oportunos y soporte automatizado.",
+        goal: "Reunir en un solo panel los servicios del hogar (CFE, agua, gas e internet), avisar antes de cada vencimiento y permitir pagarlos en línea con comprobante.",
         role: "Durante mi residencia (enero a junio de 2026) desarrollé los seis componentes principales y configuré el despliegue continuo en Vercel.",
-        result: "Seis componentes entregados en seis meses, publicados con CI/CD y con un dashboard de ingresos y transacciones.",
+        result: "App publicada en pagoia.vercel.app: seis componentes entregados en seis meses, con historial de pagos, comprobantes en PDF y exportación a CSV.",
         challenges: ["Aislar los datos de cada usuario con políticas Row Level Security en PostgreSQL.", "Aceptar solo eventos de pago auténticos verificando los webhooks de Stripe con HMAC-SHA256.", "Enviar avisos en tiempo real con Web Push API y llaves VAPID."]
       } },
     { id: "cava", title: "CAVA Comercializadora", subtitle: "Catálogo industrial B2B", categories: ["B2B"], tone: "o", visual: "catalog",
@@ -825,6 +826,95 @@ const DATA = {
         role: "Desarrollé y publiqué el sitio, lo mantengo con despliegue continuo y asesoro al cliente en su expansión a Mercado Libre y Amazon.",
         result: "Sitio en producción con dominio propio; el cliente actualiza su catálogo sin depender de un programador.",
         challenges: ["Dar autonomía al cliente con un panel de productos, marcas y categorías con respaldos en JSON.", "Llevar cada cotización al WhatsApp que el negocio ya usa a diario, mediante Click to Chat."]
+      } },
+    { id: "ormae", title: "ORMAE Arquitectura", subtitle: "Sitio para despacho de arquitectura", categories: ["Prototipos"], tone: "b", visual: "tower",
+      description: "Sitio con portada en video, monograma 3D por capas, fichas de proyecto con galería y visores de panorama 360° y giro de maquetas.",
+      stack: ["HTML5","CSS3","JavaScript","WebP responsivo","GitHub Pages"],
+      highlights: ["Portada cinematográfica en video","Visor 360° y secuencia de giro","Todo el contenido en un solo archivo"],
+      architecture: [
+        { icon: "film", label: "Portada", detail: "Video WebM/MP4 con póster y monograma armado con cuatro capas en 3D." },
+        { icon: "layout-grid", label: "Proyectos", detail: "Índice con filtros por tipo, ubicación y año; una plantilla de detalle sirve a todos los proyectos." },
+        { icon: "rotate-3d", label: "Visores", detail: "Panorama 360° y secuencia de giro controlables con arrastre, dedo, flechas o deslizador." },
+        { icon: "database", label: "Contenido", detail: "Textos, servicios y proyectos en data/proyectos.js, sin compilación." }
+      ],
+      link: { href: "https://alejandrovdl25.github.io/ormae-arquitectura/", label: "Ver prototipo" },
+      repo: "https://github.com/AlejandroVDL25/ormae-arquitectura",
+      caseStudy: {
+        goal: "Presentar el trabajo de un despacho de arquitectura con una experiencia visual a la altura de sus renders.",
+        role: "Diseño y desarrollo completo del sitio, la plantilla de proyectos y la guía para que el despacho lo actualice.",
+        result: "Prototipo publicado en GitHub Pages; falta material final (renders originales y algunos proyectos marcados como pendientes).",
+        challenges: ["Servir fotos nítidas en cualquier pantalla con WebP en tres tamaños (srcset) sin saltos de diseño.", "Mostrar recorridos 360° y giros de maqueta accesibles por teclado y respetando el movimiento reducido."]
+      } },
+    { id: "joes", title: "Joes Boutique", subtitle: "Tienda en línea de moda", categories: ["Prototipos"], tone: "o", visual: "shop",
+      description: "Tienda con catálogo, opciones por producto y carrito; el pedido se envía por WhatsApp o mensaje de Instagram, sin pasarela de pago.",
+      stack: ["React 18","TypeScript","Vite","Tailwind CSS","shadcn/ui","Zustand","Vercel"],
+      highlights: ["Carrito con estado global","Pedido por WhatsApp o Instagram","No muestra datos que la tienda no ha confirmado"],
+      architecture: [
+        { icon: "layers", label: "Interfaz", detail: "React 18 con Vite, Tailwind CSS y componentes estilo shadcn/ui (Radix)." },
+        { icon: "route", label: "Navegación", detail: "Rutas con react-router-dom para catálogo y ficha de producto." },
+        { icon: "shopping-cart", label: "Carrito", detail: "Estado global con Zustand." },
+        { icon: "message-circle", label: "Pedido", detail: "Mensaje armado para WhatsApp o DM de Instagram." }
+      ],
+      link: { href: "https://joes-boutique.vercel.app/", label: "Ver prototipo" },
+      caseStudy: {
+        goal: "Dar a una boutique local de Calimaya una tienda en línea sencilla que cierre ventas por los canales que ya usa.",
+        role: "Desarrollo de la tienda con React y TypeScript y su publicación en Vercel.",
+        result: "Prototipo en línea con productos de ejemplo, listo para cargar el catálogo real.",
+        challenges: ["Ocultar o neutralizar precios, teléfonos y políticas mientras la tienda no los confirme, en lugar de inventarlos.", "Cambiar el canal del pedido a Instagram mientras no exista número de WhatsApp."]
+      } },
+    { id: "paka", title: "Paka Style", subtitle: "Tienda de moda urbana", categories: ["Prototipos"], tone: "b", visual: "shop",
+      description: "Página de una sola pieza con catálogo, filtros, tallas y carrito; el pedido se cierra por WhatsApp.",
+      stack: ["HTML5","CSS3","JavaScript","JSON","GitHub Pages"],
+      highlights: ["Catálogo con filtros y tallas","Carrito en el navegador","Pedido directo a WhatsApp"],
+      architecture: [
+        { icon: "store", label: "Catálogo", detail: "Productos, precios y existencias en un bloque de datos JSON dentro de la página." },
+        { icon: "sliders-horizontal", label: "Filtros", detail: "Filtrado por categoría y selección de talla." },
+        { icon: "shopping-cart", label: "Carrito", detail: "Funciona en el navegador, sin servidor." },
+        { icon: "message-circle", label: "Pedido", detail: "Resumen enviado por WhatsApp; la página no cobra ni descuenta existencias." }
+      ],
+      link: { href: "https://alejandrovdl25.github.io/paka-style/", label: "Ver prototipo" },
+      repo: "https://github.com/AlejandroVDL25/paka-style",
+      caseStudy: {
+        goal: "Mostrar el catálogo de una marca de ropa urbana y recibir pedidos sin montar una tienda con pagos.",
+        role: "Diseño y desarrollo de la página completa en un solo archivo.",
+        result: "Prototipo publicado con aviso de vista previa, listo para cargar productos reales.",
+        challenges: ["Mantener todo el catálogo editable en un solo bloque de datos.", "Dejar claro al cliente que el pedido se confirma por WhatsApp y no es un cobro."]
+      } },
+    { id: "lily", title: "Catálogo Lily", subtitle: "Catálogo de belleza por pedido", categories: ["Prototipos"], tone: "o", visual: "catalog",
+      description: "Catálogo de maquillaje Mary Kay y Natura Una, y cuidado corporal Natura Tododia, donde la clienta arma su pedido y lo envía por WhatsApp.",
+      stack: ["HTML5","CSS3","JavaScript","WebP","GitHub Pages"],
+      highlights: ["Tres líneas de producto","Arma tu pedido en la página","Envío del pedido por WhatsApp"],
+      architecture: [
+        { icon: "store", label: "Catálogo", detail: "Página única con imágenes WebP integradas." },
+        { icon: "list-checks", label: "Pedido", detail: "Selección de productos y resumen del pedido." },
+        { icon: "message-circle", label: "Envío", detail: "Mensaje listo para WhatsApp con el detalle del pedido." },
+        { icon: "cloud", label: "Hosting", detail: "Publicado en GitHub Pages." }
+      ],
+      link: { href: "https://alejandrovdl25.github.io/catalogo-lily/", label: "Ver prototipo" },
+      repo: "https://github.com/AlejandroVDL25/catalogo-lily",
+      caseStudy: {
+        goal: "Facilitar que una vendedora por catálogo reciba pedidos ordenados en lugar de fotos y mensajes sueltos.",
+        role: "Diseño y desarrollo del catálogo y del flujo de pedido.",
+        result: "Prototipo publicado que se comparte con un solo enlace.",
+        challenges: ["Que la página cargue bien en celular aunque incluya todas las imágenes del catálogo.", "Convertir la selección de productos en un mensaje claro para WhatsApp."]
+      } },
+    { id: "mga", title: "Mercado Gastronómico Azteca", subtitle: "Landing de promociones internas", categories: ["Prototipos"], tone: "b", visual: "page",
+      description: "Landing mobile first con las promociones del día por pestaña, selector de día con horario de la Ciudad de México y cinta animada que se puede pausar.",
+      stack: ["HTML5","CSS3","JavaScript","Figma","GitHub Pages"],
+      highlights: ["Diseño previo en Figma","Accesibilidad WCAG AA","Contenido separado del código"],
+      architecture: [
+        { icon: "pen-tool", label: "Diseño", detail: "Especificación en Figma antes de programar." },
+        { icon: "layout-panel-top", label: "Pestañas", detail: "Patrón WAI-ARIA con mouse, toque o teclado." },
+        { icon: "calendar", label: "Día actual", detail: "Calculado con la zona horaria de la Ciudad de México." },
+        { icon: "database", label: "Contenido", detail: "Promociones en js/data.js, sin compilación." }
+      ],
+      link: { href: "https://alejandrovdl25.github.io/landing-mercado-gastronomico-azteca/", label: "Ver prototipo" },
+      repo: "https://github.com/AlejandroVDL25/landing-mercado-gastronomico-azteca",
+      caseStudy: {
+        goal: "Comunicar a colaboradores las promociones del mercado de cada día de forma clara desde el celular.",
+        role: "Diseño en Figma, desarrollo, corrección del copy recibido y documentación de las decisiones.",
+        result: "Landing publicada sin desplazamiento horizontal de 360 a 1440 px y con contraste AA o superior.",
+        challenges: ["Detectar y documentar 15 inconsistencias del copy original, sin inventar precios faltantes.", "Hacer pausable la cinta animada (WCAG 2.2.2) y convertirla en lista con movimiento reducido."]
       } },
     { id: "ftth", title: "Instalaciones FTTH y cobre", subtitle: "Trabajo en campo como contratista Telmex", categories: ["Redes"], tone: "o", visual: "fiber",
       description: "Instalación, activación y mantenimiento de líneas de fibra y cobre en hogares y empresas.",
@@ -989,7 +1079,7 @@ function buildCv(jsPDF, D) {
   });
 
   section("Proyectos destacados", BLUE);
-  D.projects.filter(p => p.id !== "ftth").forEach((p, i) => {
+  D.projects.filter(p => p.id !== "ftth" && !p.categories.includes("Prototipos")).forEach((p, i) => {
     if (i) y += 2.5;
     ensure(12);
     text(`${p.title} - ${p.subtitle}`, { size: 10.6, style: "bold" });
@@ -1466,6 +1556,18 @@ function buildCv(jsPDF, D) {
       cells.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
       const up = new Set(["1,2", "2,0", "3,3", "0,1"]);
       cells.forEach(([gx, gy]) => { const raised = up.has(gx + "," + gy); body += prism(-4.6 + gx * 2.3, -5.2 + gy * 2.3, 1.7, 1.7, raised ? 2.6 : .35, raised ? main : alt, raised ? 1 : .35); });
+    } else if (kind === "tower") {
+      body += prism(-6, -4, 12, 8, .25, "#ffffff", .08);
+      [[-4.2, -2.4, 2.2, 2.2, 5.6, main, 1], [-1.4, -2.4, 2.2, 2.2, 3.9, alt, .75], [1.4, -2.4, 2.2, 2.2, 2.4, main, .55], [1.4, .6, 2.2, 2.2, 1.2, main, .4]]
+        .forEach(([x, y, w, d, h, c, o]) => { body += prism(x, y, w, d, h, c, o); });
+    } else if (kind === "shop") {
+      body += prism(-5.5, -3.5, 11, 7, .25, "#ffffff", .08);
+      [[0, 1.2], [1, 2.2], [2, 3.4], [3, 4.6]].forEach(([i, h]) => { body += prism(-4.8 + i * 2.5, -1.2, 1.9, 1.9, h, i === 3 ? alt : main, .5 + i * .15); });
+      body += prism(-4.8, 1.6, 9.4, 1.2, .6, main, .35);
+    } else if (kind === "page") {
+      body += prism(-5.5, -4.5, 11, 9, .3, "#ffffff", .1);
+      body += prism(-4.8, -3.8, 9.6, 1.6, 1, alt, .85);
+      [[-4.8, -1.4], [-1.5, -1.4], [1.8, -1.4], [-4.8, 1.6], [-1.5, 1.6], [1.8, 1.6]].forEach(([x, y], i) => { body += prism(x, y, 2.9, 2.4, .6 + (i % 3) * .5, main, .45 + i * .08); });
     } else {
       [26, 50, 74, 98, 122].forEach((y, i) => { body += `<path d="M -10 ${y} C 90 ${y}, 120 84, 160 84 S 240 ${y - 10}, 330 ${y - 10}" fill="none" stroke="${i === 2 ? alt : main}" stroke-width="2" stroke-opacity="${.35 + i * .12}" filter="url(#g-${tone})"/>`; });
       body += prism(-1.2, -1.2, 2.4, 2.4, 1.4, main, .9);
@@ -1474,7 +1576,7 @@ function buildCv(jsPDF, D) {
   }
 
   /* ─── proyectos: filtros + modal ─── */
-  const FILTERS = ["Todos", "Full-Stack", "B2B", "Redes"];
+  const FILTERS = ["Todos", "Full-Stack", "B2B", "Prototipos", "Redes"];
   const count = f => f === "Todos" ? DATA.projects.length : DATA.projects.filter(p => p.categories.includes(f)).length;
   $("#filters").innerHTML = FILTERS.map((f, i) => `<button class="filter" aria-pressed="${i === 0}" data-f="${f}">${f}<span class="c">${count(f)}</span></button>`).join("");
   $("#projects").innerHTML = DATA.projects.map((p, i) => {
@@ -1491,6 +1593,7 @@ function buildCv(jsPDF, D) {
           <div class="pactions lift-s">
             <button class="btn btn-line btn-sm" data-open="${p.id}">${ic("layers")}Ver arquitectura y caso</button>
             ${p.link ? `<a class="link ${t}" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} ${ic("external-link")}</a>` : ""}
+            ${p.repo ? `<a class="link ${t}" href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="Código de ${esc(p.title)} en GitHub">${ic("github")}Código</a>` : ""}
           </div>
         </div>
       </div>
@@ -1540,7 +1643,7 @@ function buildCv(jsPDF, D) {
           <div class="case-box wide"><b>${ic("mountain")}Desafíos técnicos</b><ul>${p.caseStudy.challenges.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
         </div>
       </div>` : ""}
-      ${p.link ? `<div style="margin-top:24px"><a class="btn btn-orange btn-sm" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} ${ic("external-link")}</a></div>` : ""}`;
+      ${p.link || p.repo ? `<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">${p.link ? `<a class="btn btn-orange btn-sm" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} ${ic("external-link")}</a>` : ""}${p.repo ? `<a class="btn btn-line btn-sm" href="${p.repo}" target="_blank" rel="noopener noreferrer">${ic("github")}Ver código</a>` : ""}</div>` : ""}`;
     icons();
     lastFocus = document.activeElement;
     modal.showModal();

@@ -49,3 +49,11 @@ python tests/test_site.py
 ```
 
 `tests/route_local.py` sirve copias locales de three.js, lucide y jsPDF para probar sin conexión; para probar con internet, quita la línea `pg.route(...)` del script. Para probar la versión publicada: `BASE_URL=https://portafolio-alexvdl.vercel.app/ python tests/test_site.py`.
+
+## Proyectos y prototipos (30 nov 2026)
+
+- **PagoIA** ahora enlaza a su versión publicada: https://pagoia.vercel.app/ y su descripción coincide con la app (pago de servicios del hogar).
+- Se agregaron cinco prototipos de GitHub con su enlace en vivo, arquitectura por capas y caso de estudio: ORMAE Arquitectura, Joes Boutique, Paka Style, Catálogo Lily y Mercado Gastronómico Azteca. Aparecen bajo el filtro **Prototipos**.
+- Los repositorios públicos muestran un enlace "Código"; Joes Boutique es privado y solo enlaza al sitio.
+- El CV en PDF que genera el sitio sigue listando solo los trabajos principales; los prototipos se ven en el portafolio.
+- Para agregar otro proyecto, copia una entrada de `DATA.projects` (campos `link` y `repo` opcionales). Dibujos disponibles en `visual`: `payments`, `catalog`, `fiber`, `tower`, `shop`, `page`.
