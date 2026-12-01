@@ -57,3 +57,19 @@ python tests/test_site.py
 - Los repositorios públicos muestran un enlace "Código"; Joes Boutique es privado y solo enlaza al sitio.
 - El CV en PDF que genera el sitio sigue listando solo los trabajos principales; los prototipos se ven en el portafolio.
 - Para agregar otro proyecto, copia una entrada de `DATA.projects` (campos `link` y `repo` opcionales). Dibujos disponibles en `visual`: `payments`, `catalog`, `fiber`, `tower`, `shop`, `page`.
+
+## Pulido profesional (1 dic 2026)
+
+Se conservó el diseño original (negro, azul y naranja, escena 3D, esfera, línea de tiempo y modal por capas) y se agregó:
+
+- **Stack tecnológico con logotipos oficiales** (`/logos/*.svg`, 30 tecnologías) tomados de Simple Icons, Devicon e Iconify, con nivel, categoría y detalle de uso en un tooltip accesible por teclado. Se editan en `DATA.stack`.
+- **Competencias en dos áreas**: Desarrollo de software e Infraestructura y telecomunicaciones (con redes LAN y conmutación a nivel básico).
+- **Capturas reales** de seis proyectos en `/img/proyectos/` (WebP de 480 y 960 px con `srcset`). CAVA y FTTH conservan el dibujo isométrico.
+- **Filtros nuevos**: Desarrollo web, Aplicaciones, Bases de datos y Telecomunicaciones; se ocultan solos si quedan vacíos.
+- **Experiencia** con periodo de Telmex, prácticas de redes y "Lo que aprendí" en cada etapa.
+- **Servicios** con beneficio, alcance y botón de WhatsApp con mensaje prellenado.
+- **Hero** con la propuesta de valor; se presenta como egresado en proceso de titulación.
+- **SEO**: título y descripción nuevos, Twitter Cards, favicon propio (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) y un resumen con enlaces visible sin JavaScript.
+- **Footer** con navegación, canales de contacto, aviso de privacidad y año automático.
+
+Para agregar una captura: guarda `img/proyectos/<id>-480.webp` y `<id>-960.webp` (16:9) y pon `shot: "<id>"` en el proyecto.
