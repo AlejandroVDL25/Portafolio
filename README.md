@@ -73,3 +73,9 @@ Se conservó el diseño original (negro, azul y naranja, escena 3D, esfera, lín
 - **Footer** con navegación, canales de contacto, aviso de privacidad y año automático.
 
 Para agregar una captura: guarda `img/proyectos/<id>-480.webp` y `<id>-960.webp` (16:9) y pon `shot: "<id>"` en el proyecto.
+
+## CAVA nuevamente en línea (1 dic 2026)
+
+- Captura real de cava-comerzializadora.com en `img/proyectos/cava-*.webp`.
+- Descripción, funcionalidades, arquitectura y caso de estudio actualizados según el sitio publicado (más de 76,000 productos, 34 marcas, búsqueda por SKU, fichas por producto y cotización por WhatsApp).
+- Se quitaron menciones de la versión anterior (Tailwind, panel en localStorage) que ya no corresponden al sitio publicado.

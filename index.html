@@ -638,7 +638,7 @@ footer .f-bottom .privacy{margin:0}
       <h3>Proyectos</h3>
       <ul>
         <li><a href="https://pagoia.vercel.app/">PagoIA</a>: pago de servicios del hogar con IA (Next.js, Supabase, Stripe).</li>
-        <li><a href="https://www.cava-comerzializadora.com/">CAVA Comercializadora</a>: catálogo industrial B2B con cotización por WhatsApp.</li>
+        <li><a href="https://www.cava-comerzializadora.com/">CAVA Comercializadora</a>: catálogo industrial B2B con más de 76,000 productos y cotización por WhatsApp.</li>
         <li><a href="https://alejandrovdl25.github.io/ormae-arquitectura/">ORMAE Arquitectura</a>, <a href="https://joes-boutique.vercel.app/">Joes Boutique</a>, <a href="https://alejandrovdl25.github.io/paka-style/">Paka Style</a>, <a href="https://alejandrovdl25.github.io/catalogo-lily/">Catálogo Lily</a> y <a href="https://alejandrovdl25.github.io/landing-mercado-gastronomico-azteca/">Mercado Gastronómico Azteca</a> (prototipos).</li>
       </ul>
       <h3>Contacto</h3>
@@ -860,7 +860,7 @@ const DATA = {
   highlights: [
     { tone: "b", icon: "sparkles", title: "Residencia profesional", text: "Desarrollo de la plataforma PagoIA con Next.js 16, React 19, Stripe e inteligencia artificial.", href: "#proyectos", link: "Ver proyecto" },
     { tone: "o", icon: "shield-check", title: "Técnico certificado Telmex", text: "Clave 90000 (línea de cliente óptica) y clave 90002 (servicios en cobre).", href: "#formacion", link: "Ver certificaciones" },
-    { tone: "b", icon: "store", title: "Proyecto B2B en producción", text: "Catálogo industrial con cotizaciones automáticas por WhatsApp.", href: "https://www.cava-comerzializadora.com/", link: "cava-comerzializadora.com" }
+    { tone: "b", icon: "store", title: "Proyecto B2B en producción", text: "Catálogo industrial con más de 76,000 productos y cotizaciones por WhatsApp.", href: "https://www.cava-comerzializadora.com/", link: "cava-comerzializadora.com" }
   ],
   skills: {
     software: {
@@ -922,7 +922,7 @@ const DATA = {
       { name: "Git", logo: "git", level: "practica", use: "Control de versiones en todos mis proyectos." },
       { name: "GitHub", logo: "github", level: "practica", use: "Repositorios y GitHub Pages para prototipos." },
       { name: "Vercel", logo: "vercel", level: "practica", use: "Despliegue continuo de PagoIA, Joes Boutique y este sitio." },
-      { name: "Netlify", logo: "netlify", level: "practica", use: "Despliegue del catálogo de CAVA." },
+      { name: "Netlify", logo: "netlify", level: "practica", use: "Despliegue de la primera versión del catálogo de CAVA." },
       { name: "Visual Studio Code", logo: "vscode", level: "practica", use: "Mi editor de trabajo diario." },
       { name: "Figma", logo: "figma", level: "basico", use: "Wireframes y diseño de la landing del Mercado Gastronómico." },
       { name: "Docker", logo: "docker", level: "basico", use: "Contenedores en entornos de desarrollo." },
@@ -959,7 +959,7 @@ const DATA = {
     { role: "Desarrollador Web Freelance", company: "Proyectos independientes", period: "2026 – Presente", tone: "b", icon: "globe",
       summary: "Catálogo en producción para CAVA, tiendas y landings como prototipos.",
       details: [
-        { icon: "store", title: "Catálogos y sitios", text: "Catálogo B2B de CAVA en producción, con panel de administración en el navegador (localStorage / JSON)." },
+        { icon: "store", title: "Catálogos y sitios", text: "Catálogo B2B de CAVA en producción: más de 76,000 productos, búsqueda por SKU y cotización por WhatsApp." },
         { icon: "workflow", title: "Pedidos y cotizaciones", text: "Cotizaciones y pedidos que llegan al WhatsApp del negocio con Click to Chat." },
         { icon: "layout-template", title: "Prototipos", text: "Tiendas, catálogos y landings publicados en Vercel y GitHub Pages." }
       ],
@@ -994,22 +994,22 @@ const DATA = {
         result: "App publicada en pagoia.vercel.app: seis componentes entregados en seis meses, con historial de pagos, comprobantes en PDF y exportación a CSV.",
         challenges: ["Aislar los datos de cada usuario con políticas Row Level Security en PostgreSQL.", "Aceptar solo eventos de pago auténticos verificando los webhooks de Stripe con HMAC-SHA256.", "Enviar avisos en tiempo real con Web Push API y llaves VAPID."]
       } },
-    { id: "cava", title: "CAVA Comercializadora", subtitle: "Catálogo industrial B2B", categories: ["Desarrollo web"], status: "En producción", tone: "o", visual: "catalog",
-      description: "Plataforma web con más de 20 marcas industriales, panel de administración interno y cotizador automático.",
-      stack: ["HTML5","CSS3","JavaScript ES6+","Tailwind CSS","Netlify","WhatsApp API"],
-      highlights: ["+20 marcas industriales","Panel de administración sin servidor","Cotización automática por WhatsApp"],
+    { id: "cava", title: "CAVA Comercializadora", subtitle: "Catálogo industrial B2B", categories: ["Desarrollo web"], status: "En producción", shot: "cava", tone: "o", visual: "catalog",
+      description: "Catálogo en línea de un distribuidor industrial con más de 76,000 productos y 34 marcas, búsqueda por nombre, SKU o marca y cotizaciones que se envían por WhatsApp.",
+      stack: ["HTML5","CSS3","JavaScript (módulos ES)","Páginas en servidor","Schema.org","WhatsApp Click to Chat"],
+      highlights: ["Más de 76,000 productos de 34 marcas","Búsqueda por nombre, SKU o marca","Cotización armada y enviada por WhatsApp"],
       architecture: [
-        { icon: "store", label: "Catálogo", detail: "Sitio estático con HTML5, Tailwind CSS y JavaScript ES6+." },
-        { icon: "server", label: "Administración", detail: "Panel interno en el navegador con datos en localStorage / JSON." },
-        { icon: "workflow", label: "Cotizador", detail: "Arma el pedido y lo envía por WhatsApp Click to Chat." },
-        { icon: "cloud", label: "Hosting", detail: "Despliegue continuo en Netlify." }
+        { icon: "store", label: "Catálogo", detail: "10 líneas de producto, página por marca y filtros, con más de 76,000 artículos." },
+        { icon: "file-text", label: "Fichas", detail: "Cada producto tiene su propia página con URL legible (/p/…), entregada ya armada desde el servidor." },
+        { icon: "workflow", label: "Cotizador", detail: "\"Mi cotización\" junta productos y cantidades; el mensaje con SKU se envía por WhatsApp Click to Chat." },
+        { icon: "search", label: "SEO y portada", detail: "Datos estructurados Schema.org (Organization y WebSite) y escena 3D de engranes cargada bajo demanda." }
       ],
       link: { href: "https://www.cava-comerzializadora.com/", label: "Ver sitio en vivo" },
       caseStudy: {
         goal: "Mostrar el catálogo industrial del negocio en línea y recibir solicitudes de cotización sin procesos manuales.",
         role: "Desarrollé y publiqué el sitio, lo mantengo con despliegue continuo y asesoro al cliente en su expansión a Mercado Libre y Amazon.",
-        result: "Sitio en producción con dominio propio; el cliente actualiza su catálogo sin depender de un programador.",
-        challenges: ["Dar autonomía al cliente con un panel de productos, marcas y categorías con respaldos en JSON.", "Llevar cada cotización al WhatsApp que el negocio ya usa a diario, mediante Click to Chat."]
+        result: "Sitio nuevamente en producción con dominio propio (diciembre de 2026): más de 76,000 productos y 34 marcas consultables, y cotizaciones por WhatsApp sin registro.",
+        challenges: ["Hacer navegable un catálogo de decenas de miles de productos con búsqueda por SKU y páginas por categoría y marca.", "Llevar cada cotización al WhatsApp que el negocio ya usa a diario, con productos, SKU y cantidades en el mensaje."]
       } },
     { id: "ormae", title: "ORMAE Arquitectura", subtitle: "Sitio para despacho de arquitectura", categories: ["Desarrollo web"], status: "Prototipo", shot: "ormae", tone: "b", visual: "tower",
       description: "Sitio con portada en video, monograma 3D por capas, fichas de proyecto con galería y visores de panorama 360° y giro de maquetas.",
