@@ -39,14 +39,12 @@ Todo el texto está directamente en `index.html`, sección por sección (busca `
 - **Paquetes:** precio e "Incluye" en cada `.fpanel`.
 - **Preguntas:** cada pregunta es un `.faq-it`; la respuesta va en `.faq-a p`.
 
-## Lo que falta por completar ([PENDIENTE])
+## Imágenes y contenido propuesto (7 dic 2026)
 
-Busca `[PENDIENTE]` en el sitio o en `index.html`:
-
-1. **Foto tuya instalando fibra:** reemplaza `assets/img/codigo-campo.webp` (1600 × 900, mitad izquierda código, mitad derecha tú en campo).
-2. **Cinco fotos del proceso:** `assets/img/proceso-01.webp` … `proceso-05.webp` (900 × 1200, vertical 3:4). Después cambia cada `.pr-ph` por una etiqueta `<img>`.
-3. **Qué incluye cada paquete:** Básico, Intermedio y Avanzado.
-4. **Preguntas 03 y 07:** cuánto tarda una página web y cómo se paga un proyecto.
+- **Proceso:** cinco ilustraciones propias en `assets/img/proceso-01.webp` … `proceso-05.webp` (900 × 1200), con la misma paleta del sitio. Para cambiarlas por fotos, reemplaza los archivos con el mismo nombre y tamaño.
+- **Enfoque:** `assets/img/codigo-campo.webp` (1600 × 900): código a la izquierda y fibras ópticas que llegan a un nodo de red a la derecha.
+- **Paquetes:** el contenido de cada paquete es una propuesta; ajústalo en cada `.fp-inc` si cambias lo que ofreces.
+- **Preguntas 03 y 07:** plazos (1–2, 2–3 y 3–6 semanas según el paquete) y forma de pago (50 % de anticipo y 50 % al entregar), también como propuesta.
 
 ## Publicar
 
