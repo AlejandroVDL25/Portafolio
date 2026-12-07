@@ -80,7 +80,7 @@
     if (FX && st) {
       const sy = scrollY;
       if (sy >= st.start - 2 && sy <= st.end + 1) {
-        if (MOB) return "enfoque";
+        if (MOB) return st.progress < .9 ? "enfoque" : "sobre";
         const p = st.progress;
         return p < .5 ? "enfoque" : p < .84 ? "sobre" : "proyectos";
       }
