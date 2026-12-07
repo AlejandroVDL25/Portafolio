@@ -565,7 +565,7 @@
     const st = { tw: null, done: false, lines: [] };
     SplitText.create(el, Object.assign({ type: "lines", linesClass: "ln", autoSplit: true, aria: "none" }, opts, {
       onSplit(self) {
-        (self.masks || []).forEach(m => { m.style.paddingTop = ".14em"; m.style.marginTop = "-.14em"; m.style.paddingBottom = ".06em"; m.style.marginBottom = "-.06em"; });
+        (self.masks || []).forEach(m => { m.style.paddingTop = ".36em"; m.style.marginTop = "-.36em"; m.style.paddingBottom = ".08em"; m.style.marginBottom = "-.08em"; });
         st.lines = self.lines;
         if (st.tw) st.tw.kill();
         st.tw = build(self.lines);
@@ -711,6 +711,7 @@
     const stage = $("#enfStage"), frame = $("#frame"), phrase = $(".enf-phrase"), text = $("#enfText");
     const dl = $(".door-l"), dr = $(".door-r"), sobre = $("#sobre"), proj = $("#proyectos");
     if (!MOB) { frame.appendChild(sobre); stage.appendChild(proj); }
+    else { const im = $(".door-l img"); if (im) { im.src = "/assets/img/codigo-campo-m.webp"; im.width = 900; im.height = 1600; } } // versión vertical para celular
     const words = SplitText.create(text, { type: "words", wordsClass: "w", aria: "none" }).words;
     gsap.set(phrase.querySelectorAll(".enf-labels > span"), { autoAlpha: 0, y: 12 });
 
