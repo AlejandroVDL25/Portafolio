@@ -218,6 +218,7 @@ html.fx .stack-hint{display:inline-flex}
 .donut{display:none;width:100%;height:min(72vh,760px);touch-action:pan-y;cursor:grab}
 .donut:active{cursor:grabbing}
 .donut-ready .donut{display:block}
+@media (max-width:899px){.donut{height:min(82vw,60vh)}}
 .donut-ready .logo-grid{display:none}
 .donut-hint{position:absolute;right:var(--gutter);top:0;display:none}
 .donut-ready .donut-hint{display:block}
@@ -540,7 +541,7 @@ html.fx .paq-img{will-change:auto}
   .pill-cta .btn-l{display:none}
   .pill-cta{padding:0 5px}
   .pill-menu{padding-left:16px;gap:8px;font-size:14px}
-  .pm-sec{max-width:7.2em;font-size:11px}
+  .pm-sec{max-width:8.4em;font-size:11px}
 }
 @media (min-width:900px) and (max-height:760px){
   .hero-name{font-size:clamp(52px,min(8.6vw,15vh),150px)}

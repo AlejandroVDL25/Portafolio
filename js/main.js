@@ -40,7 +40,7 @@
 
   /* Orden de secciones y nombres que muestra la píldora del menú */
   const ORDER = ["inicio", "enfoque", "sobre", "proyectos", "stack", "experiencia", "servicios", "proceso", "paquetes", "contacto", "faq", "cierre"];
-  const NAMES = { inicio: "Inicio", enfoque: "Enfoque", sobre: "Sobre mí", proyectos: "Proyectos", stack: "Stack y cifras", experiencia: "Experiencia", servicios: "Servicios", proceso: "Proceso", paquetes: "Paquetes", contacto: "Contacto", faq: "Preguntas", cierre: "Contacto" };
+  const NAMES = { inicio: "Inicio", enfoque: "Enfoque", sobre: "Sobre mí", proyectos: "Proyectos", stack: "Stack", experiencia: "Experiencia", servicios: "Servicios", proceso: "Proceso", paquetes: "Paquetes", contacto: "Contacto", faq: "Preguntas", cierre: "Contacto" };
 
   /* Estado compartido */
   const S = {
@@ -1113,7 +1113,10 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         const halfW = 4.15, halfH = 2.9, t = Math.tan(T.MathUtils.degToRad(20));
-        camera.position.z = Math.max(halfH / t, halfW / (t * camera.aspect)) + 1.2;
+        const z = Math.max(halfH / t, halfW / (t * camera.aspect)) + 1.2;
+        camera.position.z = z;
+        // la niebla sigue a la cámara: en celular la cámara queda más lejos y antes la dona quedaba oculta por completo
+        scene.fog.near = z - 2.4; scene.fog.far = z + 6;
         camera.updateProjectionMatrix();
       };
       new ResizeObserver(fit).observe(canvas); fit();
