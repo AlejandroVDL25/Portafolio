@@ -1074,8 +1074,7 @@
         const x = c.getContext("2d");
         const s = 92 / Math.max(img.naturalWidth || 128, img.naturalHeight || 128);
         const w = (img.naturalWidth || 128) * s, h = (img.naturalHeight || 128) * s;
-        x.drawImage(img, (128 - w) / 2, (128 - h) / 2, w, h);
-        x.globalCompositeOperation = "source-in"; x.fillStyle = "#e7ebf1"; x.fillRect(0, 0, 128, 128);
+        x.drawImage(img, (128 - w) / 2, (128 - h) / 2, w, h);   // colores originales del logotipo
         return c;
       } finally { URL.revokeObjectURL(url); }
     }

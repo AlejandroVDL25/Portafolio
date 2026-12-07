@@ -209,8 +209,8 @@ html.fx .stack-hint{display:inline-flex}
 .mq-track{display:flex;width:max-content;animation:mq 48s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
 .mq-row{display:flex;align-items:center;gap:clamp(36px,4.5vw,64px);padding-right:clamp(36px,4.5vw,64px)}
-.mq-row img{width:40px;height:40px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.55;transition:opacity .25s}
-.mq-row img:hover{opacity:1}
+.mq-row img{width:40px;height:40px;object-fit:contain;opacity:.92;transition:opacity .25s,transform .35s var(--bounce)}
+.mq-row img:hover{opacity:1;transform:scale(1.12)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ───── 10. 05 Stack y cifras ───── */
@@ -223,7 +223,7 @@ html.fx .stack-hint{display:inline-flex}
 .donut-ready .donut-hint{display:block}
 .logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
 .logo-grid li{display:grid;justify-items:center;gap:10px;padding:18px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font-size:13px;color:var(--muted);text-align:center}
-.logo-grid img{width:40px;height:40px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.8}
+.logo-grid img{width:40px;height:40px;object-fit:contain}
 .stats{margin-top:clamp(48px,8vh,96px)}
 .stat{display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,5fr) minmax(0,4fr);align-items:center;gap:20px;padding:clamp(20px,3vh,34px) 0;border-top:1px solid var(--line)}
 .stat:last-child{border-bottom:1px solid var(--line)}
