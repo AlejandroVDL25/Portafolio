@@ -1,81 +1,57 @@
 # Portafolio de Alejandro Villafuerte Díaz Leal
 
-Sitio estático (un solo `index.html`, sin compilación) publicado en Vercel desde este repositorio.
+Sitio estático (HTML + CSS + JavaScript, sin compilación) publicado en Vercel desde este repositorio.
+Narrativa de scroll cinematográfica con 11 secciones numeradas, construida con GSAP 3.13 (ScrollTrigger + SplitText) y Three.js.
 
-## Qué se agregó a la versión original
+## Archivos
 
-El diseño, la escena 3D, la esfera de etiquetas, la terminal, la línea de tiempo, el modal por capas y el generador de CV en PDF se conservan sin cambios. Se añadió:
+```
+index.html            Estructura y todo el contenido de las 11 secciones (SEO, Open Graph y datos de persona en el <head>)
+css/styles.css        Tokens de diseño, estilos de cada sección, versión para celular y estados de animación
+js/main.js            Animaciones y comportamiento (comentado en español, un bloque por sección)
+assets/img/           hero.webp, hero-640.webp, codigo-campo.webp, proyectos/ (capturas), logos/ (stack)
+assets/cv/            CV en PDF con texto real (lo leen las bolsas de trabajo)
+og.png                Imagen para compartir en redes
+404.html, robots.txt, sitemap.xml, vercel.json, favicon.svg, favicon-32.png, apple-touch-icon.png
+```
 
-- **Niveles honestos de habilidad**: cada etiqueta marca experiencia práctica, conocimientos básicos o en desarrollo, con leyenda.
-- **Contexto de uso**: cada grupo de habilidades indica dónde se aplicó.
-- **Casos de estudio** dentro del modal de cada proyecto: objetivo, contribución, resultado y desafíos técnicos.
-- **Sección Servicios** para clientes, con botón de cotización que preselecciona el formulario.
-- **Formulario de contacto** con validación que prepara el mensaje por correo o WhatsApp (sin servidor ni almacenamiento).
-- **Mensajes para reclutadores y clientes**, aviso de privacidad y enlace para saltar al contenido.
-- **SEO**: URL canónica, imagen para compartir (`og.png`), datos estructurados, `robots.txt`, `sitemap.xml` y página `404.html`.
-- **Encabezados de seguridad** en `vercel.json`.
-- **Enlace de GitHub corregido** a `github.com/AlejandroVDL25` (el anterior daba error 404).
-- **LinkedIn real** tomado del enlace del CV (`alejandro-villafuerte-díaz-leal-40837843a`); el anterior no correspondía al perfil. Si `DATA.linkedin` se deja vacío, LinkedIn se oculta en todo el sitio y en el PDF.
-- **OTDR eliminado**: no aparece en el CV; la medición se describe con medidor de potencia óptica.
-- **Error corregido del original**: las tarjetas aún no visibles tenían una proyección 3D que cubría la página y bloqueaba los botones "Descargar CV" y "Escribir por WhatsApp" del inicio al cargar. Ahora no captan clics hasta aparecer.
+## Secciones
 
-## Foto y ajustes responsivos (nov 2026)
+01 Inicio · 02 Enfoque · 03 Sobre mí · 04 Proyectos · 05 Stack y cifras · 06 Experiencia · 07 Servicios · 08 Proceso · 09 Paquetes · 10 Contacto · 11 Preguntas frecuentes · cierre + footer.
 
-- **Foto de perfil** (`foto-alejandro.webp` con respaldo `foto-alejandro.jpg`): en computadora aparece dentro del nodo de red de la escena 3D y lo sigue al mover el cursor; en celular y tablet, como avatar sobre el nombre. Si el 3D no carga, se muestra el avatar.
-- **Imagen para compartir** (`og.png`) actualizada con la foto.
-- **Laptops con pantalla baja** (1280×720, 1366×768): el inicio completo cabe sin desplazarse.
-- **Celular**: botones del inicio a lo ancho, línea de tiempo más compacta, pestañas de habilidades sin recorte, esfera de etiquetas dentro del recuadro y datos de contacto que ya no se salen de la pantalla.
+En celular (menos de 900 px al cargar), "Sobre mí" se fusiona con Enfoque y el menú se renumera solo (10 secciones).
+
+## Cómo funciona la animación
+
+- **Red de seguridad:** un script en el `<head>` pone la clase `html.js`. Si GSAP no carga en 2 segundos, se quita y la página se muestra completa y estática.
+- **Movimiento reducido:** si el sistema tiene activado "reducir movimiento", no hay secciones fijadas ni scroll animado; todo queda visible.
+- **safe(fn):** cada bloque de animación está protegido; si uno falla, el resto sigue funcionando.
+- **Intro:** es CSS puro (empieza con el primer pintado) y la ventana nace donde va la barra del menú.
+- **Donut 3D:** three.js se descarga solo cuando la sección 05 está cerca y solo se dibuja mientras está visible. Si no hay WebGL, se muestra la cuadrícula de logos.
+- **Recalcular:** las animaciones solo se recalculan cuando cambia el ancho (girar el teléfono), no el alto. Si cambias de escritorio a celular, la página se recarga sola.
 
 ## Cómo actualizar el contenido
 
-Todo el contenido vive en el objeto `DATA`, al inicio del `<script>` principal (entre `/*DATA-START*/` y `/*DATA-END*/`). El CV en PDF se genera a partir de esos mismos datos, así que se actualiza solo.
+Todo el texto está directamente en `index.html`, sección por sección (busca `id="nombre-de-la-seccion"`).
 
-- **Niveles**: en `DATA.levels`, escribe el nombre exacto de la etiqueta con `"basico"` o `"desarrollo"`. Lo que no aparezca se muestra como experiencia práctica.
-- **Dónde se aplicó**: campo `where` de cada grupo en `DATA.skills`.
-- **Casos de estudio**: campo `caseStudy` de cada proyecto (`goal`, `role`, `result`, `challenges`).
-- **Servicios**: arreglo `DATA.services` (íconos de https://lucide.dev).
-- **Contacto**: `email`, `phone`, `phoneRaw`, `linkedin`, `github` y `githubUser`.
+- **Proyectos:** cada proyecto tiene una tarjeta en la pila (`.card`) y su ficha completa en `#projList` (`.fiche-src`). La galería copia la ficha de ahí. Para agregar uno: copia una `.card` y un `<li class="pl-item">`, cambia los textos y agrega su `id` y `title` al JSON de `#projData`. Captura: `assets/img/proyectos/<id>-480.webp` y `<id>-960.webp` (16:9).
+- **Cifras:** el número final va en `data-count` (el contador cuenta desde 0).
+- **Paquetes:** precio e "Incluye" en cada `.fpanel`.
+- **Preguntas:** cada pregunta es un `.faq-it`; la respuesta va en `.faq-a p`.
+
+## Lo que falta por completar ([PENDIENTE])
+
+Busca `[PENDIENTE]` en el sitio o en `index.html`:
+
+1. **Foto tuya instalando fibra:** reemplaza `assets/img/codigo-campo.webp` (1600 × 900, mitad izquierda código, mitad derecha tú en campo).
+2. **Cinco fotos del proceso:** `assets/img/proceso-01.webp` … `proceso-05.webp` (900 × 1200, vertical 3:4). Después cambia cada `.pr-ph` por una etiqueta `<img>`.
+3. **Qué incluye cada paquete:** Básico, Intermedio y Avanzado.
+4. **Preguntas 03 y 07:** cuánto tarda una página web y cómo se paga un proyecto.
 
 ## Publicar
 
-Sube los cambios a este repositorio (`git push`) y Vercel vuelve a publicar automáticamente. Si cambias de dominio, actualiza la URL en `index.html` (canonical, `og:url`, `og:image` y datos estructurados), `robots.txt` y `sitemap.xml`.
+Sube los cambios a este repositorio (`git push`) y Vercel vuelve a publicar automáticamente.
 
-## Pruebas
+## Probado
 
-```
-pip install playwright && playwright install chromium
-python -m http.server 8767
-python tests/test_site.py
-```
-
-`tests/route_local.py` sirve copias locales de three.js, lucide y jsPDF para probar sin conexión; para probar con internet, quita la línea `pg.route(...)` del script. Para probar la versión publicada: `BASE_URL=https://portafolio-alexvdl.vercel.app/ python tests/test_site.py`.
-
-## Proyectos y prototipos (30 nov 2026)
-
-- **PagoIA** ahora enlaza a su versión publicada: https://pagoia.vercel.app/ y su descripción coincide con la app (pago de servicios del hogar).
-- Se agregaron cinco prototipos de GitHub con su enlace en vivo, arquitectura por capas y caso de estudio: ORMAE Arquitectura, Joes Boutique, Paka Style, Catálogo Lily y Mercado Gastronómico Azteca. Aparecen bajo el filtro **Prototipos**.
-- Los repositorios públicos muestran un enlace "Código"; Joes Boutique es privado y solo enlaza al sitio.
-- El CV en PDF que genera el sitio sigue listando solo los trabajos principales; los prototipos se ven en el portafolio.
-- Para agregar otro proyecto, copia una entrada de `DATA.projects` (campos `link` y `repo` opcionales). Dibujos disponibles en `visual`: `payments`, `catalog`, `fiber`, `tower`, `shop`, `page`.
-
-## Pulido profesional (1 dic 2026)
-
-Se conservó el diseño original (negro, azul y naranja, escena 3D, esfera, línea de tiempo y modal por capas) y se agregó:
-
-- **Stack tecnológico con logotipos oficiales** (`/logos/*.svg`, 30 tecnologías) tomados de Simple Icons, Devicon e Iconify, con nivel, categoría y detalle de uso en un tooltip accesible por teclado. Se editan en `DATA.stack`.
-- **Competencias en dos áreas**: Desarrollo de software e Infraestructura y telecomunicaciones (con redes LAN y conmutación a nivel básico).
-- **Capturas reales** de seis proyectos en `/img/proyectos/` (WebP de 480 y 960 px con `srcset`). CAVA y FTTH conservan el dibujo isométrico.
-- **Filtros nuevos**: Desarrollo web, Aplicaciones, Bases de datos y Telecomunicaciones; se ocultan solos si quedan vacíos.
-- **Experiencia** con periodo de Telmex, prácticas de redes y "Lo que aprendí" en cada etapa.
-- **Servicios** con beneficio, alcance y botón de WhatsApp con mensaje prellenado.
-- **Hero** con la propuesta de valor; se presenta como egresado en proceso de titulación.
-- **SEO**: título y descripción nuevos, Twitter Cards, favicon propio (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) y un resumen con enlaces visible sin JavaScript.
-- **Footer** con navegación, canales de contacto, aviso de privacidad y año automático.
-
-Para agregar una captura: guarda `img/proyectos/<id>-480.webp` y `<id>-960.webp` (16:9) y pon `shot: "<id>"` en el proyecto.
-
-## CAVA nuevamente en línea (1 dic 2026)
-
-- Captura real de cava-comerzializadora.com en `img/proyectos/cava-*.webp`.
-- Descripción, funcionalidades, arquitectura y caso de estudio actualizados según el sitio publicado (más de 76,000 productos, 34 marcas, búsqueda por SKU, fichas por producto y cotización por WhatsApp).
-- Se quitaron menciones de la versión anterior (Tailwind, panel en localStorage) que ya no corresponden al sitio publicado.
+Chromium con Playwright en 1920, 1440, 1366, 1280, tablet 820 y celulares de 390 y 360 px: sin errores en consola, sin desplazamiento horizontal, menú y salto con ventana, galería (teclado, Esc, clic fuera, bloqueo de scroll), pestañas con flechas, FAQ (hover y acordeón), formulario (validación, correo y WhatsApp), versión sin GSAP, movimiento reducido y entrada directa con `#seccion`.
